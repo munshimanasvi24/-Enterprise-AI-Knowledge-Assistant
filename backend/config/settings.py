@@ -1,3 +1,4 @@
+
 """
 Application configuration.
 
@@ -9,10 +10,10 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    # --- Google Gemini (free-tier friendly; no billing required to start) ---
+    # --- Google Gemini ---
     google_api_key: str = ""
-    llm_model: str = "gemini-1.5-flash"
-    embedding_model: str = "models/embedding-001"
+    llm_model: str = "gemini-3.8-flash"
+    embedding_model: str = "gemini-embedding-001"
 
     # --- App ---
     app_name: str = "Enterprise AI Knowledge Assistant"
@@ -39,7 +40,11 @@ class Settings(BaseSettings):
     enable_cache: bool = True
     cache_ttl_seconds: int = 3600
 
-    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore"
+    )
 
 
 @lru_cache
